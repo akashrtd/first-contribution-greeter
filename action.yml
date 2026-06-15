@@ -1,0 +1,22 @@
+name: "First Contribution Greeter"
+description: "Welcomes first-time contributors on their first pull request to your repository."
+author: "akashrtd"
+branding:
+  icon: "heart"
+  color: "blue"
+
+inputs:
+  github_token:
+    description: "GitHub token with write permission on pull requests. Use secrets.GITHUB_TOKEN or a PAT."
+    required: true
+  welcome_message:
+    description: "Message to post on the first contribution. Use {user} as a placeholder for the contributor's username."
+    required: false
+    default: "Hey @{user}, thanks for your first contribution! A maintainer will review it soon."
+
+runs:
+  using: "docker"
+  image: "Dockerfile"
+  env:
+    GITHUB_TOKEN: ${{ inputs.github_token }}
+    WELCOME_MESSAGE: ${{ inputs.welcome_message }}

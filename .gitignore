@@ -1,0 +1,9 @@
+# Binaries
+bin/
+*.exe
+
+# Local test artifacts
+*.log
+
+# macOS
+.DS_Store
